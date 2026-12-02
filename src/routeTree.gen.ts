@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisosRouteImport } from './routes/avisos'
+import { Route as ImprimirRouteImport } from './routes/imprimir'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlacasRouteImport } from './routes/placas'
 import { Route as PuntosRouteImport } from './routes/puntos'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AvisosRoute = AvisosRouteImport.update({
   id: '/avisos',
   path: '/avisos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImprimirRoute = ImprimirRouteImport.update({
+  id: '/imprimir',
+  path: '/imprimir',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -56,6 +62,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/avisos': typeof AvisosRoute
+  '/imprimir': typeof ImprimirRoute
   '/login': typeof LoginRoute
   '/placas': typeof PlacasRoute
   '/puntos': typeof PuntosRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/avisos': typeof AvisosRoute
+  '/imprimir': typeof ImprimirRoute
   '/login': typeof LoginRoute
   '/placas': typeof PlacasRoute
   '/puntos': typeof PuntosRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/avisos': typeof AvisosRoute
+  '/imprimir': typeof ImprimirRoute
   '/login': typeof LoginRoute
   '/placas': typeof PlacasRoute
   '/puntos': typeof PuntosRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/avisos'
+    | '/imprimir'
     | '/login'
     | '/placas'
     | '/puntos'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/avisos'
+    | '/imprimir'
     | '/login'
     | '/placas'
     | '/puntos'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/avisos'
+    | '/imprimir'
     | '/login'
     | '/placas'
     | '/puntos'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisosRoute: typeof AvisosRoute
+  ImprimirRoute: typeof ImprimirRoute
   LoginRoute: typeof LoginRoute
   PlacasRoute: typeof PlacasRoute
   PuntosRoute: typeof PuntosRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/avisos'
       fullPath: '/avisos'
       preLoaderRoute: typeof AvisosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imprimir': {
+      id: '/imprimir'
+      path: '/imprimir'
+      fullPath: '/imprimir'
+      preLoaderRoute: typeof ImprimirRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisosRoute: AvisosRoute,
+  ImprimirRoute: ImprimirRoute,
   LoginRoute: LoginRoute,
   PlacasRoute: PlacasRoute,
   PuntosRoute: PuntosRoute,

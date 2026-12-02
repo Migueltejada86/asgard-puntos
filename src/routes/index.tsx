@@ -26,6 +26,7 @@ function Landing() {
             <a href="#reservar" className="hover:text-cream">Contacto</a>
             <a href="#reservar" className="rounded-sm border border-primary px-4 py-2 font-semibold tracking-[0.16em] text-primary hover:bg-primary hover:text-primary-fg">Reservar</a>
             <Link to="/placas" className="hover:text-cream">Placas QR</Link>
+            <Link to="/imprimir" className="hover:text-cream">Imprimir</Link>
             <Link to="/login" search={{ rol: "barbero" }} className="rounded-sm border border-primary px-4 py-2 font-semibold tracking-[0.16em] text-primary hover:bg-primary hover:text-primary-fg">Puntos</Link>
           </nav>
           <button type="button" className="md:hidden" aria-label="Menú" onClick={() => setOpen((v) => !v)}>
@@ -41,6 +42,7 @@ function Landing() {
             <a href="#nosotros" onClick={() => setOpen(false)}>Nosotros</a>
             <a href="#reservar" onClick={() => setOpen(false)}>Reservar</a>
             <Link to="/placas" onClick={() => setOpen(false)}>Placas QR</Link>
+            <Link to="/imprimir" onClick={() => setOpen(false)} className="text-primary">Imprimir reseña</Link>
             <Link to="/login" search={{ rol: "barbero" }} onClick={() => setOpen(false)} className="text-primary">Puntos</Link>
           </div>
         ) : null}
